@@ -12,7 +12,7 @@
 
 - Generated deployment password; all editor/assets/API/streaming routes require authentication. No provider key is baked into images or template defaults.
 - `OPENPENCIL_PERSIST_WEB_CREDENTIALS_SERVER` remains false; keys entered in the browser follow upstream per-browser storage behavior.
-- Preserve exact public Origin allowlisting. Private AI targets stay unapproved by default.
+- Preserve native Origin checks and enforce exact `OPENPENCIL_PUBLIC_ORIGIN` at the gateway for every authenticated request carrying Origin. Native local-mode checks do not cover all document routes. Private AI targets stay unapproved by default.
 - Upstream binds to `/data/workspace.op`; create a valid empty file only if absent: `{"version":"1.0.0","children":[]}`. Native File → Save must persist it; Save As remains an export/download. Do not advertise unsaved edits as durable.
 - Use runtime user 10001 for OpenPencil. Initialize volume directories with appropriate ownership, and never recursively change unrelated paths or mask `/app` with the volume.
 - Keep both config roots inside `/data`: XDG configuration root plus a build-time `/app/.openpencil` symlink into the volume. Use native user-switching rather than repurposing the operator's HOME.

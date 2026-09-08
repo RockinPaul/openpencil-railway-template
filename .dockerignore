@@ -1,0 +1,12 @@
+.git
+.env
+.env.*
+artifacts
+node_modules
+tests
+docs
+.railway
+.github
+README.md
+TEMPLATE_*
+

@@ -1,0 +1,13 @@
+{
+  "name": "openpencil-railway-template",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test --test-concurrency=1 tests/*.test.mjs",
+    "check": "sh -n openpencil-entrypoint.sh gateway-entrypoint.sh"
+  },
+  "devDependencies": {
+    "railway": "3.11.0"
+  }
+}

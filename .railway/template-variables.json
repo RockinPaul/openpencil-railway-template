@@ -1,0 +1,50 @@
+{
+  "gateway": {
+    "ACCESS_PASSWORD": {
+      "defaultValue": "${{secret(32)}}",
+      "description": "Generated private workspace password. Sign in as admin and copy this password from service Variables. Keep it private.",
+      "isOptional": false
+    },
+    "OPENPENCIL_UPSTREAM": {
+      "defaultValue": "${{openpencil.RAILWAY_PRIVATE_DOMAIN}}:${{openpencil.PORT}}",
+      "description": "Private OpenPencil service address. Automatically wired; do not replace with a public endpoint.",
+      "isOptional": false
+    },
+    "OPENPENCIL_PUBLIC_ORIGIN": {
+      "defaultValue": "https://${{gateway.RAILWAY_PUBLIC_DOMAIN}}",
+      "description": "Exact public HTTPS origin, without a trailing slash. Change this when using a custom domain; other browser origins are rejected.",
+      "isOptional": false
+    },
+    "PORT": {
+      "defaultValue": "8080",
+      "description": "Gateway HTTP and healthcheck port. Leave at 8080 unless changing the service's target port too.",
+      "isOptional": false
+    },
+    "RAILWAY_DOCKERFILE_PATH": {
+      "defaultValue": "Dockerfile.gateway",
+      "description": "Build the password gateway image from this repository. Keep this value unchanged.",
+      "isOptional": false
+    }
+  },
+  "openpencil": {
+    "PORT": {
+      "defaultValue": "3100",
+      "description": "Private OpenPencil HTTP and healthcheck port. The gateway references this value automatically.",
+      "isOptional": false
+    },
+    "OPENPENCIL_WEB_ALLOWED_ORIGINS": {
+      "defaultValue": "${{gateway.OPENPENCIL_PUBLIC_ORIGIN}}",
+      "description": "Preserve upstream origin checks using the gateway's exact public origin. Do not set a wildcard.",
+      "isOptional": false
+    },
+    "OPENPENCIL_WEB_AI_ENDPOINT_ALLOWLIST": {
+      "description": "Optional exact URL origins for a deliberately trusted private AI endpoint. Leave empty for normal public providers; no inference server is bundled.",
+      "isOptional": true
+    },
+    "RAILWAY_DOCKERFILE_PATH": {
+      "defaultValue": "Dockerfile",
+      "description": "Build the durable OpenPencil workspace image from this repository. Keep this value unchanged.",
+      "isOptional": false
+    }
+  }
+}
