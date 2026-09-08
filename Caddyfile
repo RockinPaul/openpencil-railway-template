@@ -1,0 +1,54 @@
+{
+	admin off
+	auto_https off
+	persist_config off
+}
+
+:{$PORT} {
+	@health {
+		method GET
+		expression {http.request.orig_uri} == "/healthz"
+	}
+	handle @health {
+		# Deferred deletion also sanitizes informational (1xx) upstream responses.
+		header {
+			-*
+			Cache-Control no-store
+			Content-Type "text/plain; charset=utf-8"
+		}
+		reverse_proxy {$OPENPENCIL_UPSTREAM} {
+			rewrite /
+			header_up -Authorization
+			transport http {
+				dial_timeout 3s
+				response_header_timeout 5s
+			}
+			@healthy status 200
+			handle_response @healthy {
+				respond "ok" 200
+			}
+			handle_response {
+				respond "unavailable" 503
+			}
+		}
+	}
+
+	handle {
+		route {
+			basic_auth {
+				admin {$ACCESS_PASSWORD_HASH}
+			}
+			@foreignOrigin expression {http.request.header.Origin} != "" && {http.request.header.Origin} != "{$OPENPENCIL_PUBLIC_ORIGIN}"
+			respond @foreignOrigin "forbidden" 403
+			reverse_proxy {$OPENPENCIL_UPSTREAM} {
+				header_up -Authorization
+				flush_interval -1
+			}
+		}
+	}
+
+	handle_errors 5xx {
+		header Cache-Control no-store
+		respond "unavailable" 503
+	}
+}
