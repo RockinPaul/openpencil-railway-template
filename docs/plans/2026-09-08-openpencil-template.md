@@ -71,8 +71,10 @@ Files: `TEMPLATE_OVERVIEW.md`, `TEMPLATE_DESCRIPTION.txt`, README deploy badge.
 - [x] Approved private-workspace scope and environment access checked.
 - [x] Pinned upstream image pulled and root page returns HTTP 200 locally.
 - [x] Native bound-file Save path identified; no source fork required for explicit saves.
-- [ ] Gateway TDD and review.
-- [ ] Durable wrapper TDD and review.
-- [ ] Combined browser and container verification.
-- [ ] GitHub and Railway reference deployment.
-- [ ] Marketplace publication and fresh-template verification.
+- [x] Gateway TDD and independent spec/security review; informational-header and UTF-8 boundary regressions covered.
+- [x] Durable wrapper TDD and independent review.
+- [x] Combined browser and container verification; 80 tests, explicit UI Save, and restart recovery passed.
+- [x] GitHub and Railway reference deployment; cloud save/redeploy recovery passed.
+- [x] Marketplace publication and fresh-template verification: unique 32-character password, private backend, 1024 MB volume, sanitized health, origin rejection, and save/redeploy recovery passed.
+
+The template was configured without a browser using Railway's authenticated internal change-set API, then published as `openpencil`. Variable metadata, generated secrets, and cross-service references were read back and verified. A first isolated draft deployment passed fresh-password, empty-volume, access/origin, and save/redeploy checks. A final published-template deployment passed the same core checks and verified the explicit 1024 MB volume default. Live provider testing remains unverified because no key reuse was authorized.

@@ -1,5 +1,7 @@
 # OpenPencil for Railway
 
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/openpencil?referralCode=YqmMB-&utm_medium=integration&utm_source=template&utm_campaign=generic)
+
 A password-protected, self-hosted OpenPencil design workspace. Edit vector designs in your browser, connect a supported AI provider, and explicitly save the shared document to a Railway volume.
 
 This template packages **OpenPencil v0.8.4 (upstream prerelease)**. It runs the Rust web host, not the retired Electron/TypeScript images or bundled coding-agent CLIs.
@@ -18,7 +20,7 @@ This is for one person or a mutually trusted group. Everyone with the password a
 1. Deploy the template and open the **gateway** public domain.
 2. Sign in with username **`admin`** and the gateway service's **`ACCESS_PASSWORD`**. Railway generates a fresh password per deployment; find it under the gateway's Variables tab. Do not publish this password.
 3. If necessary, use the globe icon in the editor's top bar to select your language.
-4. Edit your design. Use **File → Save** (or the editor's Save shortcut) to save the bound workspace to the volume.
+4. Edit your design. Use **File → Save** to save the bound workspace to the volume.
 5. For AI generation, configure a supported built-in provider and your key in the editor. Provider usage is billed separately. Basic editing needs no AI key.
 
 ## Save versus export
@@ -77,6 +79,8 @@ node --test tests/*.test.mjs
 ```
 
 The tests create and remove their own disposable containers/volumes. They exercise authentication and real OpenPencil save/restart behavior. No AI-provider key is required for the wrapper tests.
+
+Release validation on 8 September 2026: 80 tests passed, including independent security review; the editor was exercised in a real browser and explicit saves survived Railway redeployment. Live AI-provider calls were not part of this validation.
 
 ## Limitations
 
