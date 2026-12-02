@@ -1,5 +1,7 @@
-# OpenPencil v0.8.4, pinned to the upstream linux/amd64 release.
-FROM ghcr.io/zseven-w/openpencil-web@sha256:4203069ff571d5e98dad628748ef155f7c197c04f751aa42fc4cbc4fa2a2dc63
+# OpenPencil v0.8.6, pinned to the upstream linux/amd64 release.
+# The digest is the tag's image index (linux/amd64 + attestation only), as
+# published in the release notes; the weekly assessment resolves it to the tag.
+FROM ghcr.io/zseven-w/openpencil-web@sha256:5659b16ff25b12f9080171379251f40f3889318b91e527183c0cbd2741fc8dbe
 
 USER root
 RUN ln -s /data/.openpencil /app/.openpencil

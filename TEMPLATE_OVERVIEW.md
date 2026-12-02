@@ -1,6 +1,6 @@
 # Deploy and Host OpenPencil on Railway
 
-OpenPencil is an open-source AI-assisted vector design tool. This template gives you a private browser workspace for editing designs and working with supported API-key AI agents. It packages the Rust web host from **OpenPencil v0.8.4, an upstream prerelease**.
+OpenPencil is an open-source AI-assisted vector design tool. This template gives you a private browser workspace for editing designs and working with supported API-key AI agents. It packages the Rust web host from **OpenPencil v0.8.6, an upstream prerelease**.
 
 ## About Hosting OpenPencil
 
@@ -25,7 +25,7 @@ This is one shared workspace for an individual or mutually trusted group. Anyone
 
 ### Deployment Dependencies
 
-- OpenPencil Rust web host, pinned to the v0.8.4 image digest.
+- OpenPencil Rust web host, pinned to the v0.8.6 image digest.
 - Caddy gateway with native password authentication, pinned by image digest.
 - One Railway volume at `/data`, holding the bound document and application settings.
 
