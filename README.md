@@ -4,7 +4,7 @@
 
 A password-protected, self-hosted OpenPencil design workspace. Edit vector designs in your browser, connect a supported AI provider, and explicitly save the shared document to a Railway volume.
 
-This template packages **OpenPencil v0.8.4 (upstream prerelease)**. It runs the Rust web host, not the retired Electron/TypeScript images or bundled coding-agent CLIs.
+This template packages **OpenPencil v0.8.6 (upstream prerelease)**. It runs the Rust web host, not the retired Electron/TypeScript images or bundled coding-agent CLIs.
 
 ## What you get
 
@@ -84,7 +84,7 @@ Release validation on 8 September 2026: 80 tests passed, including independent s
 
 ## Limitations
 
-- Upstream v0.8.4 is a prerelease. This template does not imply production support from OpenPencil's authors.
+- Upstream v0.8.6 is a prerelease. This template does not imply production support from OpenPencil's authors.
 - No automatic document save, multi-user isolation, hosted collaboration hub, or cloud project manager is added.
 - Native-only CLI/ACP integrations such as bundled Claude Code, Codex CLI, OpenCode, and Copilot CLI are not present in the web image.
 - AI costs and provider availability are external. A healthy editor does not prove a provider key is valid.
@@ -92,6 +92,6 @@ Release validation on 8 September 2026: 80 tests passed, including independent s
 
 ## Upstream
 
-[OpenPencil source](https://github.com/ZSeven-W/openpencil) · [Pinned release](https://github.com/ZSeven-W/openpencil/releases/tag/v0.8.4)
+[OpenPencil source](https://github.com/ZSeven-W/openpencil) · [Pinned release](https://github.com/ZSeven-W/openpencil/releases/tag/v0.8.6)
 
 OpenPencil is MIT-licensed by ZSeven—W. This is an independent Railway deployment template, not an official hosted OpenPencil service. See `UPSTREAM_LICENSE` for attribution.
